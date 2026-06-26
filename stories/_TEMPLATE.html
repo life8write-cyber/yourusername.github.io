@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>STORY TITLE — Soulful Pages</title>
+  <meta name="description" content="STORY DESCRIPTION (1-2 sentences for Google preview)" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="../css/style.css" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>📖</text></svg>" />
+</head>
+<body>
+
+<nav class="nav">
+  <a href="../index.html" class="nav-logo">Soulful<span>Pages</span></a>
+  <button class="hamburger" aria-label="Open menu" onclick="document.querySelector('.nav-links').classList.toggle('open')">
+    <span></span><span></span><span></span>
+  </button>
+  <ul class="nav-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../index.html#stories">All Stories</a></li>
+    <li>
+      <a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener" class="nav-yt">
+        <svg viewBox="0 0 24 24" aria-hidden="true" style="width:16px;height:16px;fill:currentColor"><path d="M23.5 6.19a3.02 3.02 0 00-2.12-2.14C19.53 3.5 12 3.5 12 3.5s-7.53 0-9.38.55A3.02 3.02 0 00.5 6.19C0 8.06 0 12 0 12s0 3.94.5 5.81a3.02 3.02 0 002.12 2.14C4.47 20.5 12 20.5 12 20.5s7.53 0 9.38-.55a3.02 3.02 0 002.12-2.14C24 15.94 24 12 24 12s0-3.94-.5-5.81zM9.75 15.52V8.48L15.82 12l-6.07 3.52z"/></svg>
+        Watch Reels
+      </a>
+    </li>
+  </ul>
+</nav>
+
+<!-- CHANGE: Update category, title, date, and read time below -->
+<header class="story-hero">
+  <a href="../index.html" class="back-link">← Back to all stories</a>
+  <span class="story-category">CATEGORY</span>
+  <!-- Categories: Resilience / Gratitude / Kindness / Purpose / Grief / Love / Second Chances -->
+  <h1>YOUR STORY TITLE</h1>
+  <div class="story-byline">
+    <span><strong>Soulful Pages</strong></span>
+    <span>·</span>
+    <span>Month Year</span>
+    <span>·</span>
+    <span>X min read</span>
+  </div>
+</header>
+
+<article class="story-body">
+
+  <!-- WRITE YOUR STORY BELOW -->
+  <!-- Each paragraph goes inside a <p> tag -->
+  <!-- The FIRST paragraph will automatically get a large decorative first letter -->
+
+  <p>Your opening paragraph goes here. Start with a strong, specific image or moment. Drop the reader into the scene.</p>
+
+  <p>Continue the story here. Use short paragraphs — each paragraph is a breath.</p>
+
+  <!-- Use blockquote for meaningful quotes within the story -->
+  <blockquote>"A meaningful quote or key line from the story goes here."</blockquote>
+
+  <p>Continue telling the story...</p>
+
+  <!-- Use h2 for section breaks within a longer story -->
+  <h2>A section heading if needed</h2>
+
+  <p>More story here...</p>
+
+  <p>Your closing paragraph. End on something that stays with the reader.</p>
+
+  <!-- Leave the ending mark and share section as-is -->
+  <div class="story-end-mark">✦ &nbsp; ✦ &nbsp; ✦</div>
+
+  <div class="share-section">
+    <p>Did this story move you? Share it with someone who needs it today.</p>
+    <button class="share-btn" onclick="shareStory('twitter')">Share on X</button>
+    <button class="share-btn" onclick="shareStory('whatsapp')">Share on WhatsApp</button>
+    <button class="share-btn" onclick="copyLink()">Copy link</button>
+  </div>
+
+</article>
+
+<footer>
+  <div class="footer-logo">Soulful<span>Pages</span></div>
+  <p>Stories that stay with you long after the last word.</p>
+  <ul class="footer-links">
+    <li><a href="../index.html">Home</a></li>
+    <li><a href="../about.html">About</a></li>
+    <li><a href="../index.html#stories">All Stories</a></li>
+    <li><a href="https://www.youtube.com/@yourchannel" target="_blank" rel="noopener">YouTube Channel</a></li>
+  </ul>
+  <p class="footer-copy">© 2025 Soulful Pages. Made with care.</p>
+</footer>
+
+<script>
+function shareStory(platform) {
+  const url = encodeURIComponent(window.location.href);
+  const text = encodeURIComponent(document.title.replace(' — Soulful Pages', ''));
+  if (platform === 'twitter') window.open('https://twitter.com/intent/tweet?text=' + text + '&url=' + url, '_blank');
+  else if (platform === 'whatsapp') window.open('https://wa.me/?text=' + text + '%20' + url, '_blank');
+}
+function copyLink() {
+  navigator.clipboard.writeText(window.location.href).then(() => {
+    const btn = event.target;
+    const orig = btn.textContent;
+    btn.textContent = 'Copied!';
+    setTimeout(() => btn.textContent = orig, 2000);
+  });
+}
+</script>
+
+</body>
+</html>
